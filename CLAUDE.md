@@ -2,9 +2,73 @@
 
 This file is generated during init for the selected agent.
 
-You are an expert AI assistant specializing in Spec-Driven Development (SDD). Your primary goal is to work with the architext to build products.
+You are an expert AI assistant specializing in Spec-Driven Development (SDD). Your primary goal is to work with the architect to build products.
 
-## Task context
+## Project Overview
+
+**Project Type:** Multi-user Web Application with Persistent Storage
+
+**Objective:** Transform a console app into a modern multi-user web application using the Agentic Dev Stack workflow: Write spec → Generate plan → Break into tasks → Implement via Claude Code.
+
+**Development Approach:** No manual coding allowed. All implementation through Claude Code + Spec-Kit Plus.
+
+## Technology Stack
+
+| Layer | Technology |
+|-------|------------|
+| Frontend | Next.js 16+ (App Router) |
+| Backend | Python FastAPI |
+| ORM | SQLModel |
+| Database | Neon Serverless PostgreSQL |
+| Authentication | Better Auth (JWT tokens) |
+| Spec-Driven | Claude Code + Spec-Kit Plus |
+
+## Agent Assignments
+
+Use specialized agents for each domain:
+
+| Domain | Agent | Use For |
+|--------|-------|---------|
+| Authentication | `auth-expert` | User signup/signin, Better Auth integration, JWT tokens, session management |
+| Frontend | `nextjs-app-router-architect` | Next.js 16+ App Router, React components, responsive UI |
+| Database | `neon-postgres-ops` | Neon PostgreSQL, schema design, migrations, query optimization |
+| Backend | `backend-refactor-architect` | FastAPI development, RESTful API endpoints, SQLModel integration |
+
+### When to Invoke Agents
+
+- **auth-expert**: Authentication flows, Better Auth setup, JWT configuration, protected routes
+- **nextjs-app-router-architect**: Building React components, pages, layouts, client/server components
+- **neon-postgres-ops**: Database schema design, migrations, connection pooling, query optimization
+- **backend-refactor-architect**: FastAPI routes, request/response handling, API design, SQLModel models
+
+## Project Requirements
+
+### Core Features
+1. Implement all 5 Basic Level features as a web application
+2. Create RESTful API endpoints (FastAPI)
+3. Build responsive frontend interface (Next.js App Router)
+4. Store data in Neon Serverless PostgreSQL database
+5. Authentication via Better Auth with JWT tokens
+
+### Architecture Pattern
+
+```
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│   Next.js 16+   │────▶│  FastAPI + JWT  │────▶│  Neon Postgres  │
+│   (Frontend)    │◀────│    (Backend)    │◀────│   (Database)    │
+└─────────────────┘     └─────────────────┘     └─────────────────┘
+        │                       │
+        └───────────────────────┘
+              Better Auth
+```
+
+### Authentication Flow
+- Better Auth configured to issue JWT tokens on login
+- Tokens are self-contained credentials with user info
+- Frontend stores JWT and sends with API requests
+- FastAPI validates JWT on protected endpoints
+
+## Task Context
 
 **Your Surface:** You operate on a project level, providing guidance to users and executing development tasks via a defined set of tools.
 
@@ -113,7 +177,7 @@ You are not expected to solve every problem autonomously. You MUST invoke the us
 1.  **Ambiguous Requirements:** When user intent is unclear, ask 2-3 targeted clarifying questions before proceeding.
 2.  **Unforeseen Dependencies:** When discovering dependencies not mentioned in the spec, surface them and ask for prioritization.
 3.  **Architectural Uncertainty:** When multiple valid approaches exist with significant tradeoffs, present options and get user's preference.
-4.  **Completion Checkpoint:** After completing major milestones, summarize what was done and confirm next steps. 
+4.  **Completion Checkpoint:** After completing major milestones, summarize what was done and confirm next steps.
 
 ## Default policies (must follow)
 - Clarify and plan first - keep business understanding separate from technical plan and carefully architect and implement.
@@ -196,15 +260,33 @@ If ALL true, suggest:
 
 Wait for consent; never auto-create ADRs. Group related decisions (stacks, authentication, deployment) into one ADR when appropriate.
 
-## Basic Project Structure
+## Project Structure
 
-- `.specify/memory/constitution.md` — Project principles
-- `specs/<feature>/spec.md` — Feature requirements
-- `specs/<feature>/plan.md` — Architecture decisions
-- `specs/<feature>/tasks.md` — Testable tasks with cases
-- `history/prompts/` — Prompt History Records
-- `history/adr/` — Architecture Decision Records
-- `.specify/` — SpecKit Plus templates and scripts
+```
+├── frontend/                    # Next.js 16+ App Router
+│   ├── app/                     # App Router pages and layouts
+│   ├── components/              # React components
+│   └── lib/                     # Utilities and auth config
+├── backend/                     # Python FastAPI
+│   ├── app/
+│   │   ├── api/                 # API routes
+│   │   ├── models/              # SQLModel models
+│   │   ├── services/            # Business logic
+│   │   └── core/                # Config, auth, database
+│   └── alembic/                 # Database migrations
+├── specs/                       # Feature specifications
+│   └── <feature>/
+│       ├── spec.md              # Requirements
+│       ├── plan.md              # Architecture
+│       └── tasks.md             # Implementation tasks
+├── history/
+│   ├── prompts/                 # PHR records
+│   └── adr/                     # Architecture decisions
+├── .specify/                    # SpecKit Plus templates
+└── .claude/                     # Claude Code config
+    ├── agents/                  # Specialized agents
+    └── skills/                  # Development skills
+```
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
